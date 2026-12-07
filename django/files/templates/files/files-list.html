@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section>
+    <h2>Files</h2>
+
+    <div id="files-list-browse">
+        <div id="files-list-browse-search">
+            <input type="text" id="files-list-browse-search-input" name="Search" title="Search for files" placeholder="Search files">
+        </div>
+        <div id="files-list-browse-items">
+            {% for file in object_list %}
+                <div class="files-list-browse-items-item" data-name="{{ file.name }}" data-fileurl="{{ request.scheme }}://{{ request.get_host }}{{ file.file.url }}" data-filetype="{{ file.file_type }}">
+                    <div class="files-list-browse-items-item-name">{{ file.name }}</div>
+                    <div class="files-list-browse-items-item-description">{{ file.description }}</div>
+                    <div class="files-list-browse-items-item-meta">
+                        <span class="files-list-browse-items-item-meta-filetype">{{ file.file_type }}</span>
+                        <span class="files-list-browse-items-item-meta-filetype">{{ file.created_datetime.date }}</span>
+                    </div>
+                    <div class="files-list-browse-items-item-actions">
+                        <span class="files-list-browse-items-item-actions-download">
+                            <i class="fa-solid fa-cloud-arrow-down"></i> Download
+                        </span>
+                        {% if file.can_be_previewed_in_web %}
+                            <span class="files-list-browse-items-item-actions-preview">
+                                <i class="fa-solid fa-eye"></i> Preview
+                            </span>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div id="files-list-detail">
+        <!-- Content generated dynamically via JS -->
+    </div>
+</section>
+
+
+<script>
+$(document).ready(function(){
+
+    const filesListDetailDefaultHtml = '<p>Please select a file to preview</p>';
+    $('#files-list-detail').html(filesListDetailDefaultHtml);
+
+    // Search for files
+    $('#files-list-browse-search-input').on('input', function(){
+        const searchTerm = $(this).val().toLowerCase().trim();
+        const $items = $('.files-list-browse-items-item');
+
+        if (searchTerm === ''){
+            $items.show();
+            return;
+        }
+
+        $items.each(function (){
+            const itemText = $(this).text().toLowerCase();
+            $(this).toggle(itemText.includes(searchTerm));
+        });
+    });
+
+    // Preview the file in the page
+    $('.files-list-browse-items-item-actions-preview').on('click', function(){
+        let item = $(this).closest('.files-list-browse-items-item');
+        let html = '';
+
+        // Deselect preview
+        if (item.hasClass('active')){
+            $('.files-list-browse-items-item').removeClass('active');
+            html = filesListDetailDefaultHtml;
+        }
+        // Select preview
+        else {
+            // Define values
+            let fileName = item.data('name');
+            let fileUrl = item.data('fileurl');
+            let fileType = item.data('filetype');
+            const imageTypes = ['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg', 'bmp', 'avif'];
+            // Build HTML
+            if (imageTypes.includes(fileType)) {
+                html = `<img src="${fileUrl}" alt="${fileName}">`;
+            } else if (fileType === 'pdf') {
+                html = `<iframe src="${fileUrl}">`;
+            } else {
+                html = `<p>This file can't be previewed, please <a href="${fileUrl}" target="_blank">download the file</a></p>`;
+            }
+            // Set active content
+            $('.files-list-browse-items-item').removeClass('active');
+            item.addClass('active');
+        }
+        // Inject HTML
+        $('#files-list-detail').html(html);
+    });
+
+    // Download a file
+    $('.files-list-browse-items-item-actions-download').on('click', function(){
+        let fileUrl = $(this).closest('.files-list-browse-items-item').data('fileurl');
+        $('<a>', { href: fileUrl, download: '' })[0].click();
+    });
+
+});
+</script>
+
+{% endblock %}

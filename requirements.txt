@@ -3,3 +3,4 @@ flake8~=7.4.0
 Pillow~=12.3.0
 django-debug-toolbar~=8.0.0
 openpyxl~=3.1.5
+django-cleanup~=9.0.0
