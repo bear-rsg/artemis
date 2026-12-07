@@ -282,6 +282,126 @@ section#welcome-banner h2 {
     font-size: 0.9em;
 }
 
+/* ---------- Files ---------- */
+
+#files-list-browse {
+    display: inline-block;
+    vertical-align: top;
+    width: 24rem;
+    min-height: 20em;
+    border-radius: 0.7em;
+    border: 1px solid #606060;
+    overflow: hidden;
+}
+
+#files-list-browse-search {
+    background: #606060;
+    padding: 0.5em;
+}
+
+#files-list-browse-search-input {
+    border: none;
+    font-size: 1rem;
+    text-align: center;
+    padding: 0.4em;
+}
+
+#files-list-browse-items {
+    display: block;
+    width: 100%;
+    min-height: 20em;
+    max-height: 75vh;
+    overflow: auto;
+}
+
+.files-list-browse-items-item {
+    border-bottom: 1px solid #606060;
+    padding: 1em;
+}
+
+.files-list-browse-items-item:hover {
+    background: #EEE;
+}
+
+.files-list-browse-items-item.active {
+    background: #E2E2E2;
+}
+
+.files-list-browse-items-item:last-of-type {
+    border: none;
+}
+
+.files-list-browse-items-item-name {
+    font-size: 1.13em;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.files-list-browse-items-item.active .files-list-browse-items-item-name {
+    color: var(--color-primary);
+}
+
+.files-list-browse-items-item-description {
+    font-size: 0.9em;
+    margin-bottom: 0.4em;
+    line-height: 1.3em;
+}
+
+.files-list-browse-items-item-meta span {
+    display: inline-block;
+    color: #606060;
+    font-size: 0.85em;
+    margin-right: 1em;
+}
+
+.files-list-browse-items-item-actions span {
+    display: inline-block;
+    background: #606060;
+    color: #EEE;
+    font-size: 0.8em;
+    margin: 0.8em 1.2em 0 0;
+    padding: 0.1em 0.8em;
+    border-radius: 1em;
+    user-select: none;
+    cursor: pointer;
+}
+
+.files-list-browse-items-item-actions span:hover,
+.files-list-browse-items-item.active .files-list-browse-items-item-actions-preview {
+    background: var(--color-primary);
+    color: white;
+}
+
+.files-list-browse-items-item-actions span i {
+    margin-right: 0.3em;
+}
+
+#files-list-detail {
+    display: inline-block;
+    vertical-align: top;
+    min-height: 15rem;
+    margin-left: 1rem;
+    width: calc(100% - 26rem);
+    text-align: center;
+    color: #606060;
+    font-size: 1.1em;
+    font-style: italic;
+}
+
+#files-list-detail p:first-of-type {
+    padding-top: 5rem;
+}
+
+#files-list-detail iframe,
+#files-list-detail img {
+    max-width: 100%;
+}
+
+#files-list-detail iframe {
+    width: 100%;
+    height: 70vh;
+}
+
 /* ---------- Downloads ---------- */
 
 .downloads-downloadlink {

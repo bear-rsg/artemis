@@ -22,6 +22,7 @@ INSTALLED_APPS = [
     # Custom
     'account',
     'blog',
+    'files',
     'general',
     'researchdata',
 ]
@@ -167,6 +168,11 @@ LOGGING = {
         },
     },
 }
+
+
+# Allow iframe for own content, e.g. in files app
+
+X_FRAME_OPTIONS = "SAMEORIGIN"
 
 
 # Import local_settings.py
