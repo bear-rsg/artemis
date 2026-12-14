@@ -1,5 +1,4 @@
-from urllib.parse import parse_qsl, urlencode
-from django.contrib import admin
+from urllib.parse import parse_qsl
 from django.urls import reverse
 from django.utils.http import urlencode as http_urlencode
 
