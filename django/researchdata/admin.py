@@ -1,5 +1,6 @@
 from django.contrib import admin
 from django.db.models import ManyToManyField, ForeignKey
+from core import admin_mixins
 from . import models
 
 
@@ -26,7 +27,7 @@ def get_foreignkey_fields(model, exclude=[]):
     return list(f.name for f in model._meta.get_fields() if type(f) is ForeignKey and f.name not in exclude)
 
 
-class GenericAdminView(admin.ModelAdmin):
+class GenericAdminView(admin_mixins.PrevNextAdminMixin, admin.ModelAdmin):
     """
     This is a generic class that can be applied to most models to customise their inclusion in the Django admin.
 
@@ -243,6 +244,34 @@ class FlaggedItemInline(GenericAdminStackedInline):
     classes = [inline_view_default]
 
 
+# Custom filters
+
+
+class BatchCatalogueFilter(admin.SimpleListFilter):
+    title = "catalogue batch"
+    parameter_name = "has_catalogue_batch"
+
+    def lookups(self, request, model_admin):
+        return (
+            ("yes", "Has >=1 catalogued batches"),
+            ("no", "Has no catalogued batches"),
+            ("none", "Has no batches"),
+        )
+
+    def queryset(self, request, queryset):
+        if self.value() == "yes":
+            return queryset.filter(bulk_material_batches__catalogue=True).distinct()
+        if self.value() == "no":
+            return (
+                queryset.filter(bulk_material_batches__isnull=False)
+                .exclude(bulk_material_batches__catalogue=True)
+                .distinct()
+            )
+        if self.value() == "none":
+            return queryset.filter(bulk_material_batches__isnull=True)
+        return queryset
+
+
 # Custom ModelAdmins
 
 
@@ -250,7 +279,19 @@ class FlaggedItemInline(GenericAdminStackedInline):
 class SurveyRecordAdminView(GenericAdminView):
     """ Customise the admin interface for SurveyRecord model """
 
-    list_display = ('id', 'survey_unit_id',)
+    list_display = (
+        'id',
+        'survey_unit_id',
+        'scribe',
+        'date',
+        'time',
+        'number_of_walkers',
+        'spacing',
+        'bearing',
+        'visibility_percentage',
+        'soil',
+        'survey_unit_metadata_notes',
+    )
     list_display_links = ('id', 'survey_unit_id')
     list_filter = (
         'scribe',
@@ -385,11 +426,22 @@ class SurveyRecordAdminView(GenericAdminView):
 class FeatureAdminView(GenericAdminView):
     """ Customise the admin interface for Feature model """
 
-    list_display = ('id', 'feature_id',)
+    list_display = (
+        'id',
+        'feature_id',
+        'feature_type',
+        'feature_description_preview',
+        'survey_unit',
+        'coordinates_recorded',
+        'location_description',
+        'dimensions_cm',
+        'feature_condition',
+    )
     list_display_links = ('id', 'feature_id',)
     list_filter = (
         'feature_type',
         'feature_condition',
+        'coordinates_recorded',
     )
     search_fields = (
         'id',
@@ -461,7 +513,12 @@ class FeatureAdminView(GenericAdminView):
 class GriddedCollectionAdminView(GenericAdminView):
     """ Customise the admin interface for GriddedCollection model """
 
-    list_display = ('id', 'grid_id',)
+    list_display = (
+        'id',
+        'grid_id',
+        'grid_size',
+        'soil',
+    )
     list_display_links = ('id', 'grid_id',)
     list_filter = (
         'grid_size',
@@ -535,9 +592,23 @@ class GriddedCollectionAdminView(GenericAdminView):
 class BulkMaterialAdminView(GenericAdminView):
     """ Customise the admin interface for BulkMaterial model """
 
-    list_display = ('id', 'bulk_material_id',)
+    list_display = (
+        'id',
+        'bulk_material_id',
+        'source_type',
+        'source_id',
+        'date_batch_created',
+        'date_of_collection',
+        'processed_by',
+        'checked_by',
+        'storage_location',
+        'total_sherd_count',
+        'material_type',
+        'weight',
+    )
     list_display_links = ('id', 'bulk_material_id',)
     list_filter = (
+        BatchCatalogueFilter,
         'source_type',
         'material_type',
         'processed_by',
@@ -550,7 +621,7 @@ class BulkMaterialAdminView(GenericAdminView):
         'source_id',
         'material_type__name',
     )
-    inlines = (BulkMaterialBatchInline, FlaggedItemInline,)
+    inlines = (BulkMaterialBatchInline,)
 
 
 @admin.register(models.FlaggedItem)
@@ -572,7 +643,16 @@ class FlaggedItemAdminView(GenericAdminView):
 class SpecialistStudyAdminView(GenericAdminView):
     """ Customise the admin interface for SpecialistStudy model """
 
-    list_display = ('id', 'study_id',)
+    list_display = (
+        'id',
+        'study_id',
+        'specialist',
+        'date',
+        'bulk_material',
+        'lot_number',
+        'material_type',
+        'storage_location',
+    )
     list_display_links = ('id', 'study_id',)
     list_filter = (
         'lot_number',

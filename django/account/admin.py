@@ -1,6 +1,7 @@
 from django.contrib import admin
 from .models import User
 from django.contrib.auth.admin import UserAdmin
+from core import admin_mixins
 
 
 title = 'ARTEMIS'
@@ -9,7 +10,7 @@ admin.site.site_title = title
 admin.site.index_title = ''
 
 
-class UserAdmin(UserAdmin):
+class UserAdmin(admin_mixins.PrevNextAdminMixin, UserAdmin):
     """
     Customise the admin interface: User
     """

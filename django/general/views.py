@@ -15,6 +15,13 @@ class AboutTemplateView(TemplateView):
     template_name = 'general/about.html'
 
 
+class TeamTemplateView(TemplateView):
+    """
+    Class-based view to show the team template
+    """
+    template_name = 'general/team.html'
+
+
 class AccessibilityTemplateView(TemplateView):
     """
     Class-based view to show the accessibility template
