@@ -65,17 +65,70 @@
         text-transform: uppercase;
     }
 
+    #changelist {
+        background: none;
+    }
+
     .submit-row {
-        position: fixed;
-        bottom: 0;
-        width: calc(100% - 2em);
-        left: 0;
+        position: static;
+        width: auto;
+        left: auto;
+        bottom: auto;
         margin-bottom: 0 !important;
         border-radius: 0 !important;
     }
 
     #login-form .submit-row {
         position: initial;
+    }
+
+    .prev-next-submit-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        margin-bottom: 0 !important;
+        border-radius: 0 !important;
+        background-color: #ffffff;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.65rem 1.25rem;
+        box-sizing: border-box;
+        z-index: 100;
+    }
+
+    .prev-next-actions,
+    .prev-next-nav {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    /* Keep nested .submit-row from adding extra bar styling */
+    .prev-next-actions .submit-row {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0 !important;
+        padding: 0;
+        background: transparent;
+        border: 0;
+    }
+
+    /* Equal height across Save inputs, Previous/Next links, and disabled spans */
+    .prev-next-submit-bar .prev-next-btn,
+    .prev-next-actions input[type="submit"],
+    .prev-next-actions a.button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 36px;
+        line-height: 1;
+        padding: 0 14px;
+        box-sizing: border-box;
+        margin: 0;
+        white-space: nowrap;
     }
 
     /* Small devices */

@@ -1,0 +1,23 @@
+{% extends "admin/change_form.html" %}
+
+{% block submit_buttons_bottom %}
+  <div class="prev-next-submit-bar">
+    <div class="prev-next-actions">
+      {{ block.super }}
+    </div>
+
+    <div class="prev-next-nav">
+      {% if prev_record_url %}
+        <a href="{{ prev_record_url }}" class="button prev-next-btn">&larr; Previous</a>
+      {% else %}
+        <span class="button prev-next-btn disabled" aria-disabled="true">&larr; Previous</span>
+      {% endif %}
+
+      {% if next_record_url %}
+        <a href="{{ next_record_url }}" class="button prev-next-btn">Next &rarr;</a>
+      {% else %}
+        <span class="button prev-next-btn disabled" aria-disabled="true">Next &rarr;</span>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

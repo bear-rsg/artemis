@@ -1,6 +1,7 @@
 from django.db import models
 from django.db.models.functions import Upper
 from django.db.models import Sum
+import textwrap
 
 
 # 1. Reusable code
@@ -405,6 +406,15 @@ class Feature(models.Model):
     def __str__(self):
         return self.feature_id
 
+    @property
+    def feature_description_preview(self):
+        if self.feature_description:
+            return textwrap.shorten(self.feature_description, width=150, placeholder="...")
+
+    @property
+    def dimensions_cm(self):
+        return ' x '.join(str(d) for d in [self.dimensions_length_cm, self.dimensions_width_cm, self.dimensions_height_cm] if d)
+
     class Meta:
         ordering = ['-id',]
         verbose_name_plural = '2. Feature'
@@ -502,7 +512,6 @@ class BulkMaterial(models.Model):
     date_batch_created = models.DateField(blank=True, null=True)
     date_of_collection = models.DateField(blank=True, null=True)
     processed_by = models.ForeignKey(TeamMember, related_name=f'{related_name}_processed_by', on_delete=models.RESTRICT, blank=True, null=True)
-    checked_by = models.ForeignKey(TeamMember, related_name=f'{related_name}_checked_by', on_delete=models.RESTRICT, blank=True, null=True)
     checked_by = models.ForeignKey(BulkMaterialProcessingStatus, related_name=related_name, on_delete=models.RESTRICT, blank=True, null=True)
     storage_location = models.TextField(blank=True, null=True)
     total_sherd_count = models.IntegerField(blank=True, null=True)
@@ -542,6 +551,7 @@ class BulkMaterialBatch(models.Model):
     shape = models.CharField(max_length=1000, blank=True, null=True)
     start_period = models.ForeignKey(TimePeriod, related_name=f'{related_name}_start_period', on_delete=models.SET_NULL, blank=True, null=True)
     end_period = models.ForeignKey(TimePeriod, related_name=f'{related_name}_end_period', on_delete=models.SET_NULL, blank=True, null=True)
+    bulk_material_batch_photograph = models.ImageField(upload_to='researchdata-photographs', blank=True, null=True)
     notes = models.TextField(blank=True, null=True)
     catalogue = models.BooleanField(default=False)
 
